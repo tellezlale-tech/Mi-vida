@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para mi amor 💖</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: 'Segoe Script', cursive;
+      text-align: center;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .letter {
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      font-size: 16px;
+      line-height: 1.5;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .heart {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      background: #ff4d6d;
+      transform: rotate(45deg);
+      animation: floatUp 5s infinite ease-in;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #ff4d6d;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -7px; left: 0; }
+    .heart::after { left: -7px; top: 0; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-300px) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="letter">
+    <p>Mi niño hermoso, no sabes cuanto te aprecio y adoro el que estés conmigo, aún sin siquiera ser algo serio, en tan poquito te has vuelto mi mayor felicidad, adoro cada momento contigo e incluso si es unos minutos cada segundo estando contigo cuenta, y no sabes lo feliz que me haces, me encantaría ESTAR PARA SIEMPRE contigo mi corazón, pase lo que pase me siento muy orgullosa de todo lo que haces mi vida me llenas de mucho orgullo y felicidad, y sabes que adoro todo de ti no? Pues adoro cada vez que me hablas, es algo que por alguna razón me llena de mariposas que no quiero dejar de sentir, te quiero muchisimo mi bebito precioso 💖</p>
+  </div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.bottom = '0px';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
